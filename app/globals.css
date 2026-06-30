@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@import "@primer/primitives/dist/css/base/size/size.css";
+@import "@primer/primitives/dist/css/base/typography/typography.css";
+@import "@primer/primitives/dist/css/base/motion/motion.css";
+@import "@primer/primitives/dist/css/functional/motion/motion.css";
+@import "@primer/primitives/dist/css/functional/size/border.css";
+@import "@primer/primitives/dist/css/functional/size/breakpoints.css";
+@import "@primer/primitives/dist/css/functional/size/radius.css";
+@import "@primer/primitives/dist/css/functional/size/size-coarse.css";
+@import "@primer/primitives/dist/css/functional/size/size-fine.css";
+@import "@primer/primitives/dist/css/functional/size/size.css";
+@import "@primer/primitives/dist/css/functional/size/viewport.css";
+@import "@primer/primitives/dist/css/functional/spacing/space.css";
+@import "@primer/primitives/dist/css/functional/typography/typography.css";
+@import "@primer/primitives/dist/css/functional/themes/light.css";
+@import "@primer/primitives/dist/css/functional/themes/dark.css";
+
+html,
+body,
+[data-color-mode] {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bgColor-default);
+  color: var(--fgColor-default);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.auth-shell {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--base-size-24);
+  background-color: var(--bgColor-muted);
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 28rem;
+  background-color: var(--bgColor-default);
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-large);
+  box-shadow: var(--shadow-medium);
+}
+
+.auth-brand {
+  color: var(--fgColor-accent);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--stack-gap-normal);
+}
+
+@media (min-width: 640px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dashboard-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.dashboard-card-link:hover {
+  transform: translateY(-2px);
+}
+
+.dashboard-card-link:focus-visible {
+  outline: 2px solid var(--focus-outlineColor);
+  outline-offset: 2px;
+  border-radius: var(--borderRadius-large);
+}
+
+.dashboard-card-link .dashboard-card-surface {
+  height: 100%;
+  min-height: 11rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.dashboard-card-link:hover .dashboard-card-surface {
+  border-color: var(--borderColor-accent-emphasis);
+  box-shadow: var(--shadow-medium);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-shell-main {
+  flex: 1;
+  min-width: 0;
+  transition: margin-left 0.25s ease;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-normal);
+  height: 100vh;
+  border-right: 1px solid var(--borderColor-default);
+  background-color: var(--bgColor-muted);
+  transition: width 0.25s ease, padding 0.25s ease;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.app-sidebar-open {
+  width: 16rem;
+  padding: var(--stack-padding-normal);
+}
+
+.app-sidebar-collapsed {
+  width: 3.5rem;
+  padding: var(--stack-padding-condensed);
+}
+
+.app-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--stack-gap-condensed);
+  min-height: 2rem;
+}
+
+.app-sidebar-title {
+  color: var(--fgColor-accent);
+}
+
+.dashboard-card-manageable {
+  position: relative;
+}
+
+.dashboard-card-manage-actions {
+  position: absolute;
+  top: var(--stack-padding-condensed);
+  right: var(--stack-padding-condensed);
+  display: flex;
+  gap: var(--stack-gap-condensed);
+  padding: var(--stack-padding-condensed);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-default);
+  border: 1px solid var(--borderColor-default);
+  box-shadow: var(--shadow-medium);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.dashboard-card-manageable:hover .dashboard-card-manage-actions,
+.dashboard-card-manageable:focus-within .dashboard-card-manage-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dashboard-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stack-gap-condensed);
+}
+
+.dashboard-color-swatch {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+  cursor: pointer;
+  padding: 0;
+}
+
+.dashboard-color-swatch-selected {
+  outline: 2px solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.dashboard-card-surface {
+  border: 1px solid var(--borderColor-default);
+}
+
+.workout-freeze-control {
+  width: 100%;
+  padding: var(--stack-padding-normal);
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-large);
+  background-color: var(--bgColor-muted);
+}
+
+.workout-freeze-caption {
+  color: var(--fgColor-muted);
+}
+
+.workout-plan-toolbar {
+  width: 100%;
+}
+
+.workout-period-heading {
+  color: var(--fgColor-muted);
+}
+
+.workout-schedule-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-normal);
+}
+
+.workout-schedule-heading {
+  margin: 0;
+}
+
+.workout-week-grid {
+  display: flex;
+  flex-direction: row;
+  gap: var(--stack-gap-normal);
+  align-items: stretch;
+  min-height: 14rem;
+}
+
+.workout-day-shell {
+  flex: 1 1 0;
+  min-width: 0;
+  outline: none;
+  border-radius: var(--borderRadius-large);
+  transition:
+    flex-grow 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    flex-basis 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.workout-day-shell-focused {
+  flex: 4.5 1 0;
+  min-height: 22rem;
+}
+
+.workout-day-shell:not(.workout-day-shell-focused) {
+  opacity: 0.88;
+}
+
+.workout-day-shell:focus-visible {
+  outline: 2px solid var(--focus-outlineColor);
+  outline-offset: 2px;
+}
+
+.workout-day-shell-compact {
+  height: 100%;
+}
+
+.workout-day-shell-compact.workout-day-shell-focused {
+  flex: unset;
+  min-height: 100%;
+}
+
+.workout-biweek-layout {
+  width: 100%;
+}
+
+.workout-day-card {
+  height: 100%;
+  border: 1px solid var(--borderColor-default);
+  background-color: var(--bgColor-default);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.35s ease;
+}
+
+.workout-day-shell:not(.workout-day-shell-focused) .workout-day-card {
+  transform: scale(0.97);
+}
+
+.workout-day-card-focused {
+  border-color: var(--borderColor-accent-emphasis);
+  box-shadow: var(--shadow-medium);
+  transform: scale(1);
+}
+
+.workout-day-name-today {
+  color: var(--fgColor-accent);
+}
+
+.workout-day-card-inner {
+  height: 100%;
+}
+
+.workout-day-empty {
+  color: var(--fgColor-muted);
+}
+
+.workout-exercise-list {
+  flex: 1;
+}
+
+.workout-exercise-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--stack-gap-condensed);
+  padding: var(--stack-padding-condensed);
+  border: 1px solid var(--borderColor-muted);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-muted);
+}
+
+.workout-exercise-notes {
+  color: var(--fgColor-muted);
+}
+
+.workout-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--stack-gap-condensed);
+  grid-auto-rows: minmax(9rem, auto);
+}
+
+.workout-month-weekday {
+  text-align: center;
+  padding-block: var(--stack-padding-condensed);
+  color: var(--fgColor-muted);
+}
+
+.workout-month-cell {
+  min-height: 9rem;
+  transition:
+    grid-row 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    grid-column 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.workout-month-cell-focused {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 18rem;
+  z-index: 1;
+}
+
+.workout-month-cell-muted {
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .workout-week-grid {
+    flex-direction: column;
+    min-height: unset;
+  }
+
+  .workout-day-shell {
+    flex: unset;
+    width: 100%;
+    min-height: 8rem;
+  }
+
+  .workout-day-shell-focused {
+    flex: unset;
+    min-height: 22rem;
+  }
+
+  .workout-day-shell:not(.workout-day-shell-focused) .workout-day-card {
+    transform: none;
+  }
+
+  .workout-month-cell-focused {
+    grid-column: span 1;
+    grid-row: span 2;
+    min-height: 16rem;
+  }
+}
+
+.workout-month-outside-day {
+  display: block;
+  padding: var(--stack-padding-condensed);
+  color: var(--fgColor-muted);
+}
+
+.workout-day-card-compact .workout-day-card-inner {
+  gap: var(--stack-gap-condensed);
+}
+
+.workout-day-card-compact {
+  min-height: 100%;
+}
+
+.workout-muscle-groups-label {
+  color: var(--fgColor-muted);
+}
+
+.workout-muscle-groups-empty {
+  color: var(--fgColor-muted);
+}
+
+.workout-muscle-group-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stack-gap-condensed);
+}
